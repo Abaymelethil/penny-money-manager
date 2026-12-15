@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy – Penny Money Manager</title>
+  <style>
+    :root { color-scheme: dark light; --bg: #0f1115; --card: #181c22; --tx: #f3f4f6; --mu: #9ca3af; --ac: #8b9bff; --bd: rgba(255,255,255,.1); }
+    @media (prefers-color-scheme: light) { :root { --bg: #f4f6fa; --card: #ffffff; --tx: #111827; --mu: #4b5563; --bd: rgba(0,0,0,.09); } }
+    body { margin: 0; font: 16px/1.65 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--tx); }
+    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+    .card { background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 24px; margin-top: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    h2 { margin-top: 24px; font-size: 1.15rem; }
+    a { color: var(--ac); }
+    .mu { color: var(--mu); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="mu">Penny – Money Manager · Last updated: December 2026</p>
+
+    <div class="card">
+      <h2>1. Overview</h2>
+      <p>Penny – Money Manager is an offline-first personal finance application. The developer does not operate backend servers, does not run advertising SDKs, and does not collect, sell, or access your financial records.</p>
+
+      <h2>2. Data Stored on Your Device</h2>
+      <p>Your transactions, categories, accounts, budgets, notes, receipt images, and preferences are stored locally on your device using Android WebView storage (localStorage and IndexedDB).</p>
+
+      <h2>3. Optional Google Sign-In &amp; Google Drive Sync</h2>
+      <p>If you choose to sign in with Google inside <strong>More → Google Drive sync</strong>, Penny requests only:</p>
+      <ul>
+        <li>Basic Google profile identity (email address and display name) solely to show which Google account is currently connected.</li>
+        <li><code>https://www.googleapis.com/auth/drive.appdata</code> — access limited strictly to Penny's hidden Application Data folder inside <strong>your own Google Drive</strong>.</li>
+      </ul>
+      <p>Penny uses this permission solely to upload and restore your backup file (<code>penny-backup.json</code>) between your device and your own Google Drive. Penny cannot see, read, modify, or delete any other files in your Google Drive, and no data is ever transmitted to the developer or any third party.</p>
+
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li><strong>Disconnect anytime:</strong> Tap <strong>Sign out</strong> in <strong>More → Google Drive sync</strong> inside Penny.</li>
+        <li><strong>Revoke access:</strong> Remove Penny at any time from your <a href="https://myaccount.google.com/permissions">Google Account third-party connections</a>.</li>
+        <li><strong>Delete local data:</strong> Use <strong>More → Erase all data</strong> or uninstall the app.</li>
+      </ul>
+
+      <h2>5. Contact</h2>
+      <p>Questions or privacy requests: <a href="mailto:Abaymelethil@gmail.com">Abaymelethil@gmail.com</a> · <a href="https://github.com/Abaymelethil/penny-money-manager">GitHub Repository</a></p>
+      <p><a href="./index.html">← Back to Penny Home</a></p>
+    </div>
+  </main>
+</body>
+</html>
