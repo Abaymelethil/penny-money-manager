@@ -123,7 +123,9 @@ h2{font-size:1.7rem;font-weight:600}
 .pill{background:var(--bt);border:1px solid var(--btn-sub-bd);height:2.85rem;padding:0 1.15rem;font-size:1.25rem;font-weight:600}
 .cfc{margin-top:2.77rem;padding:1.8rem;border-radius:2.4rem;background:radial-gradient(110% 85% at 100% 0%,rgba(120,55,65,.26),transparent 62%),radial-gradient(90% 80% at 0% 100%,rgba(60,140,115,.17),transparent 66%),var(--cd)}
 .cfc>.sp:first-child{align-items:center}
-.cfc .pill{height:2.77rem;padding:0 3.3rem 0 1.27rem;background-color:rgba(255,255,255,.1);border-color:transparent;font-weight:500;appearance:none;background-repeat:no-repeat;background-position:right 1.2rem center;background-size:1.4rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23c9cbd1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.cfc .pill{height:2.77rem;padding:0 1.1rem 0 1.3rem;background:rgba(255,255,255,.1);border-color:transparent;font-weight:500;color:var(--tx);display:inline-flex;align-items:center;gap:.45rem;position:relative;margin:0;white-space:nowrap;flex:none;cursor:pointer}
+.cfc .pill svg{width:1.4rem;height:1.4rem;margin:0;flex:none;opacity:.78;pointer-events:none}
+.cfc .pill select{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;font-size:1.6rem;cursor:pointer;-webkit-appearance:none;appearance:none}
 .cfl{letter-spacing:.12em}.cfl button{margin-left:.9rem;vertical-align:-.45rem}
 .lb{font-size:1.2rem;font-weight:600;letter-spacing:.02em}
 .cr{margin-top:1.3rem}
@@ -351,7 +353,7 @@ input,select,textarea{background:var(--cd);border-color:var(--ln)}
 .bn .fab,.fab2,.sv{box-shadow:0 .6rem 2.2rem rgba(255,255,255,.08)}
 :root[data-theme="light"] .bn .fab,:root[data-theme="light"] .fab2,:root[data-theme="light"] .sv{box-shadow:0 .6rem 1.8rem rgba(15,23,42,.18)}
 :root[data-theme="light"] .cfc{background:radial-gradient(110% 85% at 100% 0%,rgba(224,79,86,.10),transparent 62%),radial-gradient(90% 80% at 0% 100%,rgba(22,163,112,.10),transparent 66%),var(--cd)}
-:root[data-theme="light"] .cfc .pill{background-color:rgba(20,23,31,.07);color:var(--tx);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root[data-theme="light"] .cfc .pill{background:rgba(20,23,31,.07);color:var(--tx)}
 :root[data-theme="light"] .adx .qa{background:rgba(74,91,216,.09);border-color:rgba(74,91,216,.28)}
 :root[data-theme="light"] .bx{background:var(--c2);box-shadow:none}
 .seg.sm{margin:.8rem 0 0;padding:.35rem}
@@ -455,7 +457,7 @@ let S=load(),PV,R,E,pv='grid',PT='acc',OB={flow:'',step:'pick',er:'',restored:0}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Storage is full, changes may not be saved. Download a backup.')}clearTimeout(window.__sn);window.__sn=setTimeout(schedNotif,1500);if(S.gd&&S.gd.email&&S.gd.auto){clearTimeout(window.__gd);window.__gd=setTimeout(()=>gdSync(true),4000)}};
 const fmt=n=>new Intl.NumberFormat(!S.cur||S.cur==='INR'?'en-IN':'en-US',{style:'currency',currency:S.cur||'INR'}).format(n);
 const sym=()=>{try{return(0).toLocaleString('en',{style:'currency',currency:S.cur||'INR',minimumFractionDigits:0}).replace(/[\d.,\s]/g,'')}catch(e){return S.cur}};
-const APP_VER='1.3.1',APP_CODE=4,UPD_REPO='Abaymelethil/penny-money-manager';
+const APP_VER='1.3.2',APP_CODE=4,UPD_REPO='Abaymelethil/penny-money-manager';
 const GD_CID='903258030006-hftmo01a2rlasimn2m29nsjjbplf09gf.apps.googleusercontent.com',GD_SCOPE='https://www.googleapis.com/auth/drive.appdata',GD_SHA1='EA:B2:31:A0:61:7E:3E:92:3C:58:38:FD:24:33:CA:DA:14:D5:27:0C';
 const norm=()=>{S.tpl=S.tpl||[];S.ab=S.ab||{on:1};if(S.ab.on===undefined)S.ab.on=1;S.nt=S.nt||{on:0,daily:0,time:'21:00'};S.nt.al=S.nt.al||{};if(!S.nt.time)S.nt.time='21:00';S.bud=S.bud||{};S.rec=S.rec||[];S.loans=S.loans||[];S.goals=S.goals||[];S.cur=S.cur||'INR';S.gd=S.gd||{cid:'',email:'',name:'',auto:1,lastSync:0,fileId:''};if(S.gd.auto===undefined)S.gd.auto=1;if(!S.autoDef){S.ab.on=1;S.gd.auto=1;S.autoDef=1}if(!S.gd.cid){const c=localStorage.getItem('penny.gcid');S.gd.cid=c||GD_CID}if(!['system','dark','light'].includes(S.theme))S.theme='system';if(S.sound===undefined)S.sound=1;if(!['expense','income'].includes(S.defType))S.defType='expense';S.defCat=S.defCat||{};S.updChk=S.updChk||0;S.skipVer=S.skipVer||''};norm();
 const resolveDark=()=>S.theme==='dark'?true:S.theme==='light'?false:!matchMedia('(prefers-color-scheme:light)').matches;
@@ -492,9 +494,9 @@ const empty='<div class="em">No transactions yet.<br>Tap + to add your first one
 function home(){const[a,b]=hp==='m0'?range('month',0):hp==='m1'?range('month',-1):hp==='y0'?range('year',0):range('all',0);
 const l=inR(a,b),sp=sum(l.filter(t=>t.type==='expense')),ic=sum(l.filter(t=>t.type==='income'));
 const av=sum(S.acc.filter(x=>x.type!=='credit').map(x=>({amt:bal(x)}))),r=[...S.tx].sort((x,y)=>y.ts-x.ts).slice(0,3);
-const sps=m(sp),ics=m(ic),tl=sps.length+ics.length,az=tl>20?'1.95rem':tl>15?'2.3rem':tl>13?'2.6rem':'';
+const sps=m(sp),ics=m(ic),tl=sps.length+ics.length,az=tl>20?'1.95rem':tl>15?'2.3rem':tl>13?'2.6rem':'',HPL={m0:'This Month',m1:'Last Month',y0:'This Year',all:'All Time'};
 return`<div class="top" style="margin-top:-.55rem"><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.2" r="4.3" fill="#eceff3"/><path d="M3.2 24c.7-5.2 4.5-8 8.8-8s8.1 2.8 8.8 8z" fill="#eceff3"/></svg></div><div class="g"><h1>${S.name?'Hi, '+esc(S.name):'Penny'}</h1><span class="mu sm">Your money, at a glance</span></div><div class="hb"><button class="ib" data-a="nav" data-v="tx" aria-label="Search">${I('search')}</button></div></div>
-<div class="cd cfc"><div class="sp"><span class="lb mu cfl">CASH FLOW <button data-a="hide" aria-label="Toggle balance">${I(S.hide?'eyeoff':'eye','currentColor',18)}</button></span><select class="pill" data-ch="hp"><option value="m0"${hp==='m0'?' selected':''}>This Month</option><option value="m1"${hp==='m1'?' selected':''}>Last Month</option><option value="y0"${hp==='y0'?' selected':''}>This Year</option><option value="all"${hp==='all'?' selected':''}>All Time</option></select></div>
+<div class="cd cfc"><div class="sp"><span class="lb mu cfl">CASH FLOW <button data-a="hide" aria-label="Toggle balance">${I(S.hide?'eyeoff':'eye','currentColor',18)}</button></span><span class="pill"><span>${HPL[hp]||'This Month'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><select data-ch="hp" aria-label="Period">${Object.entries(HPL).map(([k,v])=>`<option value="${k}"${hp===k?' selected':''}>${v}</option>`).join('')}</select></span></div>
 <div class="sp cr"><div><div class="lb ex">SPENDING</div><div class="amt"${az?` style="font-size:${az}"`:''}>${sps}</div></div><div class="r"><div class="lb in">INCOME</div><div class="amt"${az?` style="font-size:${az}"`:''}>${ics}</div></div></div>
 <div class="bx"><span class="mu">Available Balance</span><span>${m(av)}</span></div></div>
 ${homeX(1)}<div class="sp rh"><h2>Recent Transactions</h2><button class="pill" data-a="nav" data-v="tx">See all</button></div>
